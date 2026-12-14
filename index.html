@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">MY DAY</p>
+          <h1>Today</h1>
+          <p class="date" id="current-date"></p>
+        </div>
+        <button class="avatar" type="button" aria-label="Open profile">DP</button>
+      </header>
+
+      <section class="progress-card" aria-label="Daily progress">
+        <div class="progress-copy">
+          <span class="progress-label">Daily progress</span>
+          <strong id="progress-count">0 of 0 completed</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </section>
+
+      <form class="todo-form" id="todo-form">
+        <label class="sr-only" for="todo-input">Add a task</label>
+        <input id="todo-input" name="todo" type="text" placeholder="Add a task..." autocomplete="off" maxlength="120" />
+        <button type="submit" aria-label="Add task">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </form>
+
+      <nav class="filters" aria-label="Filter tasks">
+        <button class="filter active" type="button" data-filter="all">All <span id="all-count">0</span></button>
+        <button class="filter" type="button" data-filter="active">Active <span id="active-count">0</span></button>
+        <button class="filter" type="button" data-filter="completed">Completed <span id="completed-count">0</span></button>
+      </nav>
+
+      <section class="todo-section">
+        <ul class="todo-list" id="todo-list"></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 12l2.5 2.5L16 9" /><circle cx="12" cy="12" r="9" /></svg>
+          </div>
+          <p>No tasks here</p>
+          <span>Add a task to get started.</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="remaining-count">0 tasks left</span>
+        <button type="button" id="clear-completed">Clear completed</button>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
