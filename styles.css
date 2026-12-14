@@ -45,12 +45,14 @@ button {
   box-shadow: 0 24px 70px rgba(47, 58, 86, 0.13);
   display: flex;
   flex-direction: column;
+  animation: app-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  animation: section-enter 420ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .eyebrow {
@@ -85,6 +87,16 @@ h1 {
   font-size: 13px;
   font-weight: 700;
   box-shadow: 0 8px 18px rgba(108, 99, 216, 0.22);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.avatar:hover {
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: 0 11px 22px rgba(108, 99, 216, 0.28);
+}
+
+.avatar:active {
+  transform: scale(0.94);
 }
 
 .progress-card {
@@ -93,6 +105,7 @@ h1 {
   border: 1px solid #f0f1f6;
   border-radius: 14px;
   background: #fafaff;
+  animation: section-enter 420ms 130ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .progress-copy {
@@ -125,7 +138,7 @@ h1 {
   height: 100%;
   border-radius: inherit;
   background: var(--primary);
-  transition: width 240ms ease;
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .todo-form {
@@ -133,6 +146,7 @@ h1 {
   grid-template-columns: 1fr 44px;
   gap: 10px;
   margin-top: 18px;
+  animation: section-enter 420ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .todo-form input {
@@ -175,6 +189,10 @@ h1 {
   transform: translateY(-1px);
 }
 
+.todo-form button:active {
+  transform: translateY(0) scale(0.92);
+}
+
 .todo-form button svg {
   width: 21px;
   fill: none;
@@ -189,6 +207,7 @@ h1 {
   margin-top: 22px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
+  animation: section-enter 420ms 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .filter {
@@ -211,6 +230,7 @@ h1 {
 .filter.active {
   color: var(--primary);
   background: #f0effa;
+  animation: filter-pop 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .filter.active span {
@@ -238,12 +258,43 @@ h1 {
   align-items: center;
   gap: 11px;
   border-bottom: 1px solid #f1f3f7;
-  animation: enter 180ms ease;
+  animation: enter 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes enter {
-  from { opacity: 0; transform: translateY(-4px); }
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes app-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes section-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes filter-pop {
+  50% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes check-pop {
+  50% { transform: scale(0.78); }
+  75% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes task-out {
+  to { opacity: 0; transform: translateX(18px) scale(0.96); }
+}
+
+.todo-item.removing {
+  overflow: hidden;
+  animation: task-out 180ms ease forwards;
+  pointer-events: none;
 }
 
 .check {
@@ -272,6 +323,7 @@ h1 {
   border-color: var(--primary);
   color: #fff;
   background: var(--primary);
+  animation: check-pop 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .todo-text {
@@ -341,6 +393,16 @@ h1 {
   border-radius: 50%;
   color: #aaa5df;
   background: #f2f1fb;
+  animation: empty-in 420ms cubic-bezier(0.22, 1, 0.36, 1), float 3s 420ms ease-in-out infinite;
+}
+
+@keyframes empty-in {
+  from { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-5px); }
 }
 
 .empty-icon svg {
@@ -384,6 +446,10 @@ h1 {
   color: var(--primary);
 }
 
+.footer button:active {
+  transform: scale(0.96);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -419,5 +485,16 @@ h1 {
 
   .delete {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

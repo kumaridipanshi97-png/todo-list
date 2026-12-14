@@ -89,14 +89,16 @@ list.addEventListener("click", (event) => {
 
   if (event.target.closest(".check")) {
     todo.completed = !todo.completed;
+    saveTodos();
+    render();
   } else if (event.target.closest(".delete")) {
-    todos = todos.filter((entry) => entry.id !== todo.id);
-  } else {
-    return;
+    item.classList.add("removing");
+    window.setTimeout(() => {
+      todos = todos.filter((entry) => entry.id !== todo.id);
+      saveTodos();
+      render();
+    }, 180);
   }
-
-  saveTodos();
-  render();
 });
 
 filters.forEach((filter) => {
@@ -109,9 +111,15 @@ filters.forEach((filter) => {
 });
 
 clearCompletedButton.addEventListener("click", () => {
-  todos = todos.filter((todo) => !todo.completed);
-  saveTodos();
-  render();
+  const completedItems = list.querySelectorAll(".todo-item.completed");
+  if (!completedItems.length) return;
+
+  completedItems.forEach((item) => item.classList.add("removing"));
+  window.setTimeout(() => {
+    todos = todos.filter((todo) => !todo.completed);
+    saveTodos();
+    render();
+  }, 180);
 });
 
 const date = new Intl.DateTimeFormat("en-US", {
